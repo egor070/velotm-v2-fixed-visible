@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ВелоТМ V2 FIXED — городская вело-платформа</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#home">
+      <span>🚴</span>
+      <div>
+        <b>ВелоТМ</b>
+        <small>VERSION 2 FIXED</small>
+      </div>
+    </a>
+
+    <button class="burger" id="burger">☰</button>
+
+    <nav class="nav" id="nav">
+      <a href="#public">Для гостей</a>
+      <a href="#cabinet">Кабинет</a>
+      <a href="#repair">Ремонт</a>
+      <a href="#quests">Квесты</a>
+      <a href="#sponsor">Спонсорам</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="auth" id="authBox">
+      <button class="btn ghost" id="openLoginTop">Войти</button>
+      <button class="btn primary" id="openRegisterTop">Зарегистрироваться</button>
+    </div>
+  </header>
+
+  <main id="publicApp">
+    <section class="hero" id="home">
+      <div class="hero-left">
+        <div class="version">✅ НОВАЯ ВЕРСИЯ: V2 FIXED / ГОСТЬ ВИДИТ САЙТ</div>
+        <h1>ВелоТМ — городская вело-игра с квестами, VTM Coins и ремонтом.</h1>
+        <p>
+          Гость видит сайт, цены и квесты без регистрации. После входа обычный участник видит свой кабинет:
+          подписку, участие в квестах, заявки, велосипед, VTM Coins и историю.
+        </p>
+        <div class="hero-actions">
+          <button class="btn primary" id="heroRegister">Начать участие</button>
+          <button class="btn ghost" id="heroLogin">Войти в аккаунт</button>
+          <button class="btn light" data-scroll="#repair">Посмотреть цены</button>
+        </div>
+
+        <div class="hero-grid">
+          <div><b>Гость</b><span>видит цены, квесты, FAQ, безопасность</span></div>
+          <div><b>Участник</b><span>видит свои заявки, подписку, VTM Coins</span></div>
+          <div><b>Админ</b><span>видит финансы, всех пользователей, заявки</span></div>
+        </div>
+      </div>
+
+      <div class="phone">
+        <div class="phone-card">
+          <small>Статус</small>
+          <h3 id="phoneStatus">Гость</h3>
+          <p id="phoneText">Можно смотреть сайт. Для заявок нужно войти.</p>
+        </div>
+        <div class="phone-card accent">
+          <small>VTM Coins</small>
+          <h3 id="phoneCoins">0</h3>
+          <p>Монеты появляются после регистрации и заданий.</p>
+        </div>
+        <div class="ring">
+          <b id="phoneHealth">0%</b>
+          <span>состояние велосипеда</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="public">
+      <div class="section-head">
+        <span class="tag">что видит обычный гость</span>
+        <h2>Публичная часть без регистрации</h2>
+        <p>Это должен видеть любой человек, который просто зашёл на сайт: никакой админки, прибыли и внутренних расчётов.</p>
+      </div>
+
+      <div class="cards four">
+        <div class="card"><b>Цены на ремонт</b><span>Диагностика, ТО, тормоза, цепь и срочный ремонт.</span></div>
+        <div class="card"><b>Цены на квесты</b><span>Семейный, ночной, городской, командный формат.</span></div>
+        <div class="card"><b>VTM Coins</b><span>Понятное объяснение игровой валюты.</span></div>
+        <div class="card"><b>Спонсорство</b><span>Форма для кафе, сервисов, школ, брендов.</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="cabinet">
+      <div class="section-head">
+        <span class="tag">личный кабинет</span>
+        <h2>Для зарегистрированного участника</h2>
+        <p>Гость видит демо. После входа сюда подтягиваются реальные данные из localStorage.</p>
+      </div>
+
+      <div class="dashboard">
+        <div class="profile-row">
+          <div>
+            <h3 id="profileName">Гость</h3>
+            <p id="profileMeta">Сайт можно смотреть без входа. Для заявок, прогресса и VTM Coins нужно войти.</p>
+          </div>
+          <div class="profile-actions">
+            <button class="btn primary" id="openBikeBtn">Добавить велосипед</button>
+            <button class="btn ghost" id="newQuestBtn">Получить задание</button>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div><span>Статус</span><b id="stStatus">Гость</b></div>
+          <div><span>Подписка</span><b id="stPlan">Нет</b></div>
+          <div><span>Где участвует</span><b id="stEvent">Нет</b></div>
+          <div><span>VTM Coins</span><b id="stCoins">0</b></div>
+          <div><span>Пробег</span><b id="stKm">0 км</b></div>
+          <div><span>Задания</span><b id="stDone">0</b></div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="panel"><h3>Мои велосипеды</h3><div class="list" id="bikeList"></div></div>
+          <div class="panel"><h3>Мои заявки</h3><div class="list" id="requestList"></div></div>
+          <div class="panel"><h3>История VTM</h3><div class="list" id="coinList"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section split" id="repair">
+      <div>
+        <div class="section-head left">
+          <span class="tag">публичные цены</span>
+          <h2>Ремонт и обслуживание</h2>
+          <p>Эти цены можно показывать обычным пользователям. Это не внутренние финансы, а публичный прайс.</p>
+        </div>
+        <div class="price-list" id="repairList"></div>
+      </div>
+
+      <div class="panel sticky">
+        <span class="tag">VTM скидка</span>
+        <h3>Калькулятор скидки</h3>
+        <p>Пользователь выбирает услугу и видит, сколько останется оплатить рублями.</p>
+        <label>Услуга<select id="discountService"></select></label>
+        <label>Списать VTM Coins<input type="number" id="discountCoins" value="200" min="0"></label>
+        <div class="result" id="discountResult"></div>
+      </div>
+    </section>
+
+    <section class="section" id="quests">
+      <div class="section-head">
+        <span class="tag">цены входа</span>
+        <h2>Квесты и события</h2>
+      </div>
+      <div class="cards three" id="eventGrid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="tag">игровая экономика</span>
+        <h2>Как использовать VTM Coins</h2>
+      </div>
+      <div class="cards four">
+        <div class="card"><b>Скидка на диагностику</b><span>Потратить монеты на часть услуги.</span></div>
+        <div class="card"><b>Скидка на ремонт</b><span>Например, на тормоза или ТО.</span></div>
+        <div class="card"><b>Закрытые маршруты</b><span>Доступ к специальным событиям.</span></div>
+        <div class="card"><b>Награды</b><span>Мерч, бонусы, статусы и скидки.</span></div>
+      </div>
+    </section>
+
+    <section class="section sponsor" id="sponsor">
+      <div class="sponsor-box">
+        <div>
+          <span class="tag">спонсорам и партнёрам</span>
+          <h2>Стать спонсором ВелоТМ</h2>
+          <p>
+            Кафе, магазин, сервис, школа, парк или бренд могут стать точкой маршрута, дать призы,
+            поддержать квест, стать сервисной точкой или провести совместное событие.
+          </p>
+          <button class="btn primary" id="openSponsorBtn">Стать спонсором</button>
+        </div>
+        <div class="tags">
+          <span>Кафе</span><span>Веломагазины</span><span>Сервисы</span><span>Школы</span><span>Парки</span><span>Бренды</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-head">
+        <span class="tag">FAQ</span>
+        <h2>Частые вопросы</h2>
+      </div>
+      <div class="faq-grid" id="faqGrid"></div>
+    </section>
+  </main>
+
+  <main id="adminApp" class="admin hidden">
+    <aside class="admin-menu">
+      <div class="admin-title">⚙️ ВелоТМ Admin</div>
+      <button class="admin-tab active" data-view="overview">Обзор</button>
+      <button class="admin-tab" data-view="users">Пользователи</button>
+      <button class="admin-tab" data-view="requests">Заявки</button>
+      <button class="admin-tab" data-view="finance">Финансы</button>
+      <button class="admin-tab" data-view="settings">Настройки</button>
+    </aside>
+
+    <section class="admin-content">
+      <div class="admin-head">
+        <div>
+          <span class="tag">только админ</span>
+          <h1>Закрытая панель управления</h1>
+          <p>Обычные пользователи этого не видят.</p>
+        </div>
+        <button class="btn ghost" id="backPublic">Публичный сайт</button>
+      </div>
+
+      <section class="admin-view active" id="admin-overview">
+        <div class="admin-stats" id="adminStats"></div>
+        <div class="panel"><h3>Последние заявки</h3><div class="list" id="adminLatest"></div></div>
+      </section>
+
+      <section class="admin-view" id="admin-users">
+        <div class="panel"><h3>Пользователи</h3><div class="list" id="adminUsers"></div></div>
+      </section>
+
+      <section class="admin-view" id="admin-requests">
+        <div class="panel"><h3>Все заявки</h3><div class="list" id="adminRequests"></div></div>
+      </section>
+
+      <section class="admin-view" id="admin-finance">
+        <div class="panel">
+          <h3>Калькулятор прибыли</h3>
+          <div class="calc">
+            <label>Участников<input id="fPeople" type="number" value="30"></label>
+            <label>Цена билета ₽<input id="fTicket" type="number" value="700"></label>
+            <label>Ремонтов<input id="fRepairs" type="number" value="10"></label>
+            <label>Средний чек ₽<input id="fRepairAvg" type="number" value="1200"></label>
+            <label>Партнёров<input id="fPartners" type="number" value="3"></label>
+            <label>Платёж партнёра ₽<input id="fPartnerPay" type="number" value="5000"></label>
+            <label>Товары ₽<input id="fGoods" type="number" value="6000"></label>
+            <label>Расходы ₽<input id="fCosts" type="number" value="12000"></label>
+          </div>
+          <div class="finance-result" id="financeResult"></div>
+        </div>
+      </section>
+
+      <section class="admin-view" id="admin-settings">
+        <div class="panel">
+          <h3>Настройки</h3>
+          <p>Данные хранятся в localStorage.</p>
+          <button class="btn primary" id="seedDemo">Добавить демо-заявки</button>
+          <button class="btn danger" id="clearAll">Сбросить всё</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="modal" id="loginModal">
+    <div class="modal-card">
+      <button class="close" data-close>×</button>
+      <h3>Вход</h3>
+      <p>Обычный: user@velotm.ru / 123456<br>Админ: admin@velotm.ru / admin123</p>
+      <label>Email<input id="loginEmail" type="email" value="user@velotm.ru"></label>
+      <label>Пароль<input id="loginPassword" type="password" value="123456"></label>
+      <button class="btn primary full" id="loginBtn">Войти</button>
+    </div>
+  </div>
+
+  <div class="modal" id="registerModal">
+    <div class="modal-card">
+      <button class="close" data-close>×</button>
+      <h3>Регистрация</h3>
+      <label>Имя<input id="regName" placeholder="Егор"></label>
+      <label>Телефон / Telegram<input id="regPhone" placeholder="@username"></label>
+      <label>Email<input id="regEmail" type="email" placeholder="user2@velotm.ru"></label>
+      <label>Пароль<input id="regPassword" type="password" placeholder="123456"></label>
+      <label>Город<input id="regCity" placeholder="Электросталь"></label>
+      <button class="btn primary full" id="registerBtn">Создать аккаунт</button>
+    </div>
+  </div>
+
+  <div class="modal" id="bikeModal">
+    <div class="modal-card">
+      <button class="close" data-close>×</button>
+      <h3>Добавить велосипед</h3>
+      <label>Название<input id="bikeName" placeholder="STELS Navigator"></label>
+      <label>Тип<select id="bikeType"><option>Горный</option><option>Городской</option><option>BMX</option><option>Шоссейный</option><option>Электро</option></select></label>
+      <label>Пробег<input id="bikeKm" type="number" value="35"></label>
+      <label>Состояние %<input id="bikeCondition" type="number" value="86"></label>
+      <button class="btn primary full" id="addBikeBtn">Сохранить</button>
+    </div>
+  </div>
+
+  <div class="modal" id="sponsorModal">
+    <div class="modal-card">
+      <button class="close" data-close>×</button>
+      <h3>Заявка спонсора</h3>
+      <label>Организация / имя<input id="spName" placeholder="Кафе / магазин / бренд"></label>
+      <label>Контакт<input id="spContact" placeholder="@telegram или телефон"></label>
+      <label>Город<input id="spCity" placeholder="Электросталь"></label>
+      <label>Кто вы<select id="spType"><option>Кафе</option><option>Веломагазин</option><option>Сервис</option><option>Школа</option><option>Парк</option><option>Бренд</option></select></label>
+      <label>Что хотите предложить<select id="spOffer"><option>Деньги</option><option>Призы</option><option>Скидки</option><option>Площадку</option><option>Сервис</option></select></label>
+      <label>Комментарий<textarea id="spComment"></textarea></label>
+      <button class="btn primary full" id="sendSponsorBtn">Отправить</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
